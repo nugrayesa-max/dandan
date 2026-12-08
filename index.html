@@ -233,6 +233,29 @@ a.btn {
   border: none !important;
   text-decoration: none;
 }
+  .back-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  background: #a47da8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #62476635;
+  z-index: 999;
+  display: none;
+  transition: .3s;
+}
+
+.back-to-top:hover {
+  background: #624766;
+  transform: translateY(-4px);
+  }
+  
 </style>
 </head>
 <body>
@@ -285,10 +308,10 @@ a.btn {
 <p>Makeup anggun untuk hari paling istimewa.</p>
 </div>
 <div class="look-grid">
-<div class="look-card"><img src="01_Classic_Bride.jpg" alt="Classic bridal"><div class="look-info"><h3>01. Classic Bride</h3><p>Riasan klasik, elegan dan timeless.</p><div class="price">Rp2.500.000</div><button class="btn" onclick="pilih('Wedding','Classic Bride',1500000)">Pilih Paket</button></div></div>
-<div class="look-card"><img src="02_Soft_Glam.jpg" alt="Soft glam bride"><div class="look-info"><h3>02. Soft Glam</h3><p>Glamor lembut dengan hasil menawan.</p><div class="price">Rp1.750.000</div><button class="btn" onclick="pilih('Wedding','Soft Glam',1750000)">Pilih Paket</button></div></div>
-<div class="look-card"><img src="03_Royal_Bride.jpg" alt="Royal bride"><div class="look-info"><h3>03. Royal Bride</h3><p>Gaya mewah untuk penampilan istimewa.</p><div class="price">Rp5.000.000</div><button class="btn" onclick="pilih('Wedding','Royal Bride',2000000)">Pilih Paket</button></div></div>
-<div class="look-card"><img src="04_Modern_Bride.jpg" alt="Modern bride"><div class="look-info"><h3>04. Modern Bride</h3><p>Gaya modern, flawless dan fotogenik.</p><div class="price">Rp3.250.000</div><button class="btn" onclick="pilih('Wedding','Modern Bride',2250000)">Pilih Paket</button></div></div>
+<div class="look-card"><img src="02_Soft_Glam.jpg" alt="Soft glam bride"><div class="look-info"><h3>01. Classic Bride</h3><p>Riasan klasik, elegan dan timeless.</p><div class="price">Rp2.500.000</div><button class="btn" onclick="pilih('Wedding','Classic Bride',1500000)">Pilih Paket</button></div></div>
+<div class="look-card"><img src="01_Classic_Bride.jpg" alt="Classic bridal"><div class="look-info"><h3>02. Soft Glam</h3><p>Glamor lembut dengan hasil menawan.</p><div class="price">Rp1.750.000</div><button class="btn" onclick="pilih('Wedding','Soft Glam',1750000)">Pilih Paket</button></div></div>
+<div class="look-card"><img src="04_Modern_Bride.jpg" alt="Modern bride"><div class="look-info"><h3>03. Royal Bride</h3><p>Gaya mewah untuk penampilan istimewa.</p><div class="price">Rp5.000.000</div><button class="btn" onclick="pilih('Wedding','Royal Bride',2000000)">Pilih Paket</button></div></div>
+<div class="look-card"><img src="03_Royal_Bride.jpg" alt="Royal bride"><div class="look-info"><h3>04. Modern Bride</h3><p>Gaya modern, flawless dan fotogenik.</p><div class="price">Rp3.250.000</div><button class="btn" onclick="pilih('Wedding','Modern Bride',2250000)">Pilih Paket</button></div></div>
 </div>
 </section>
 
@@ -354,7 +377,12 @@ a.btn {
 </div>
 </section>
 
-<footer id="kontak">
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+  ↑
+</button>
+  
+  <footer id="kontak">
 <div class="logo">YESERA<small>BEAUTY STUDIO</small></div>
 <p>More Than Just Makeup ✨</p>
 <p>Wedding • Wisuda • Natural</p>
@@ -363,10 +391,10 @@ a.btn {
 <script>
 const data = {
  Wedding: [
-  ['Classic Bride',2500000],
   ['Soft Glam',1750000],
-  ['Royal Bride',5000000],
-  ['Modern Bride',3250000]
+  ['Classic Bride',2500000],
+  ['Modern Bride',3250000],
+  ['Royal Bride',5000000]
  ],
  Wisuda: [
   ['Soft Glam',350000],
@@ -449,6 +477,24 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
 
  window.location.href = link;
 });
+
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 300) {
+    backToTop.style.display = 'block';
+  } else {
+    backToTop.style.display = 'none';
+  }
+});
+
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+  
 </script>
 </body>
 </html>
